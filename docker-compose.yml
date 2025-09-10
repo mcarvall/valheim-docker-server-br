@@ -1,0 +1,39 @@
+services:
+  valheim:
+    build: .
+    container_name: valheim-server-br
+    restart: no
+    environment:
+      # Dados do servidor
+      SERVER_NAME: "MyServerBR"
+      WORLD_NAME: "MyWorldBR"
+      SERVER_PASS: "MyPasswordBR"
+      SERVER_PORT: 2456
+      SERVER_PUBLIC: 1
+      TZ: "America/Sao_Paulo"
+
+      # Admin / Permissões
+      ADMINLIST_IDS: "76561198356507832 76561199796726155"
+      PERMITTEDLIST_IDS: "76561198356507832 76561199796726155"
+      BANNEDLIST_IDS: ""
+
+      # Backup
+      BACKUPS_MAX_AGE: 3
+      BACKUP_CRON: "0 7 * * *"  # padrão: todo dia às 07:00
+
+      # Mods
+      BEPINEX: "true"      # define se roda com BepInEx
+      VPLUS: "false"        # define se roda com Valheim Plus
+
+      # Discord
+      DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1412505944373592156/n6ZmbMFFlYsbTzh-TI0KNj4hvwPIGFqtXH59VEVrh_5E_NTwC8aQPWUHzVjcKjGs3kiK"
+      DISCORD_NOTIFY_ONLINE: "false"
+
+    volumes:
+      - ./server/config:/opt/valheim/config      
+      - ./server/scripts:/home/valheim/scripts:cached
+      - ./server/game:/opt/valheim
+    ports:
+      - "2456:2456/udp"
+      - "2457:2457/udp"
+      - "2458:2458/udp"
